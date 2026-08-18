@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>Student Data Management System</h1>
+            <p>Manage student records using Flask and SQLite</p>
+        </div>
+        <span id="apiStatus" class="status">Checking API...</span>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2 id="formTitle">Add Student</h2>
+
+            <form id="studentForm" enctype="multipart/form-data">
+                <input type="hidden" id="studentId">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Course</label>
+                        <input type="text" id="course" name="course" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="text" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" min="1" max="120" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Student image</label>
+                        <input type="file" id="image" name="image" accept=".png,.jpg,.jpeg,.gif">
+                        <small>Required when adding. Maximum 5 MB.</small>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="submit" class="primary-button" id="submitButton">
+                        Add Student
+                    </button>
+
+                    <button type="button" class="secondary-button hidden" id="cancelButton">
+                        Cancel Edit
+                    </button>
+                </div>
+
+                <p id="message"></p>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="section-heading">
+                <h2>Student Records</h2>
+                <button type="button" class="secondary-button" id="refreshButton">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Age</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                Loading students...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
